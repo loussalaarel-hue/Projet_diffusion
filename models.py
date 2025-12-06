@@ -19,9 +19,17 @@ class Personne:
 
 @dataclass
 class CarteCredit:
+    
     numero: str
     date_expiration: date
     code_secret: str
+
+    @classmethod
+    def create(cls, numero: str, date_expiration: date, code_secret: str):
+        """Méthode de classe pour créer une CarteCredit facilement."""
+        return cls(numero=numero, date_expiration=date_expiration, code_secret=code_secret)
+
+    
 
 @dataclass
 class Client(Personne):
